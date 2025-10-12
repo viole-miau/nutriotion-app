@@ -38,16 +38,16 @@ public class FoodController {
     }
 
     @PutMapping("editFood/{id}")
-    public ResponseEntity<FoodDto>editFood(@PathVariable int foodId,
+    public ResponseEntity<FoodDto>editFood(@PathVariable int id,
                                            @RequestBody FoodDto foodDto){
         return ResponseEntity.ok(foodMapper.convertFoodToFoodDto(foodService.editFood
-                (foodDto,foodId)));
+                (foodDto,id)));
 
     }
 
     @DeleteMapping("deleteFood/{id}")
-    public ResponseEntity<Void>deleteFood(@PathVariable int foodId){
-        foodService.deleteFood(foodId);
+    public ResponseEntity<Void>deleteFood(@PathVariable int id){
+        foodService.deleteFood(id);
         return ResponseEntity.noContent().build();
     }
 

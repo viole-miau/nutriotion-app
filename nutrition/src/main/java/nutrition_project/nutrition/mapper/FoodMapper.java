@@ -11,6 +11,8 @@ public class FoodMapper {
     public FoodDto convertFoodToFoodDto(Food food){
 
         Nutrients nutrients= Nutrients.builder()
+                .baseUnitName(food.getBaseUnitName())
+                .baseUnitInGrams(food.getBaseUnitInGrams())
                 .carbs(food.getCarbs())
                 .fat(food.getFat())
                 .protein(food.getProtein())
